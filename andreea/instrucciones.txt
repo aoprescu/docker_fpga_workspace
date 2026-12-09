@@ -1,0 +1,17 @@
+1. Crea la carpeta de trabajo y mete el sumador en shared:
+
+mkdir -p ~/fpga-local/shared
+cd ~/fpga-local
+git clone https://github.com/aoprescu/sumador-microcredencial-docker.git shared/sumador
+
+2. Arranca y ejecuta los tests:
+
+docker compose up -d                      # la primera vez descarga la imagen
+docker compose exec fpga-docker bash
+Dentro del contenedor:
+
+cd /core && fusesoc run --target=sim microcredencial:ejemplos:sumador -- --a=20 --b=22
+cd /core/shared/sumador && pytest -v tests/
+4. Para apagarlo:
+
+docker compose down
