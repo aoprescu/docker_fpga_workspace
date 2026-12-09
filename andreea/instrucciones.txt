@@ -15,3 +15,10 @@ cd /core/shared/sumador && pytest -v tests/
 4. Para apagarlo:
 
 docker compose down
+
+
+lo que tendríamos que hacer con el contenedor si NO tuviéramos compose
+
+docker run -d --name fpga-tools-container --privileged --network host \
+  -v ./shared:/core/shared:rw,z -w /core \
+  fpga-tools-image tail -f /dev/null
