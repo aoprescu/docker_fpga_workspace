@@ -1,0 +1,15 @@
+Alternativa a descargar todo el repo de git de iverilog
+RUN git clone \
+    --depth 1 \
+    --single-branch \
+    --branch v${IVERILOG_VERSION} \
+    https://github.com/steveicarus/iverilog.git
+
+Si es descargando el repo en local primero hay que hacer git checkout v12_0 y luego:
+
+COPY ./iverilog ./iverilog
+RUN cd /core/iverilog && \
+    sh autoconf.sh && \
+    ./configure && \
+    make -j$(nproc) && \
+    make install
