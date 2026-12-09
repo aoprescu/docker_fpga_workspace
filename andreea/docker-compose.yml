@@ -1,0 +1,7 @@
+services:
+  fpga-docker:
+    image: ghcr.io/aoprescu/fpga-tools-image:latest
+    container_name: fpga-tools-container
+    volumes:
+      - ./shared:/core/shared
+    command: tail -f /dev/null
