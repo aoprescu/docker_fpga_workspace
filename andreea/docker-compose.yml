@@ -5,3 +5,15 @@ services:
     volumes:
       - ./shared:/core/shared
     command: tail -f /dev/null
+
+
+si es utilizando una imagen en local:
+
+services:
+  fpga-docker:
+    build: .
+    image: NOMBRE_IMAGEN
+    container_name: fpga-tools-container
+    volumes:
+      - ./shared:/core/shared
+    command: tail -f /dev/null
