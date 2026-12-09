@@ -19,6 +19,5 @@ docker compose down
 
 lo que tendríamos que hacer con el contenedor si NO tuviéramos compose
 
-docker run -d --name fpga-tools-container --privileged --network host \
-  -v ./shared:/core/shared:rw,z -w /core \
-  fpga-tools-image tail -f /dev/null
+docker run --rm -v ./shared:/core/shared fpga-tools-image \
+  fusesoc run --target=sim microcredencial:ejemplos:sumador -- --a=20 --b=22
